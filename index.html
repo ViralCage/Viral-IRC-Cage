@@ -5205,22 +5205,6 @@
         drawBoard();
     });
 
-            setOnlineStatus('Undo is disabled in online multiplayer to keep both players synchronized.');
-            return;
-        }
-        if (state.history.length === 0) return;
-        const prev = JSON.parse(state.history.pop());
-        state.board = prev.board;
-        state.goatsToPlace = prev.goatsToPlace;
-        state.goatsCaptured = prev.goatsCaptured;
-        state.turn = prev.turn;
-        state.selectedPosition = prev.selectedPosition;
-        state.winner = prev.winner;
-
-        document.getElementById('messageOverlay').classList.remove('active');
-        updateStatusUI();
-        drawBoard();
-    });
 
     function syncModeCardUI() {
         const selector = document.getElementById('gameSelection');
