@@ -1886,9 +1886,9 @@
         </div>
         <div class="incoming-call-actions"><button id="declineVoiceCallBtn" type="button">Decline</button><button id="acceptVoiceCallBtn" type="button">Answer</button></div>
     </div>
-    <button id="chatPopupToggle" type="button" aria-expanded="false" aria-controls="playerChat" aria-label="Open Talk and Chat" title="Talk & Chat"><svg class="talk-mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"></path></svg> <span>Talk</span> <span id="chatUnreadDot" aria-hidden="true"></span></button>
+    <button id="chatPopupToggle" type="button" aria-expanded="false" aria-controls="playerChat" aria-label="Open Create Room panel" title="Create Room"><svg class="talk-mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> <span>Create Room</span> <span id="chatUnreadDot" aria-hidden="true"></span></button>
     <div id="playerChat" hidden>
-        <div class="chat-popup-header"><strong>Talk &amp; Video</strong><div class="chat-header-actions"><button id="chatPopupMinimize" type="button" aria-label="Minimize Talk panel" title="Minimize">-</button><button id="chatPopupClose" type="button" aria-label="Close chat" title="Close">×</button></div></div>
+        <div class="chat-popup-header"><strong>Create Room</strong><div class="chat-header-actions"><button id="chatPopupMinimize" type="button" aria-label="Minimize Talk panel" title="Minimize">-</button><button id="chatPopupClose" type="button" aria-label="Close chat" title="Close">×</button></div></div>
         <div id="guestNameDisplayRow" style="display:flex; align-items:center; gap:6px; margin:8px 12px 0;">
             <span style="font-size:12px;color:#687386;">Nickname</span>
             <button id="editGuestNameBtn" type="button" title="Click to change your nickname" aria-label="Change nickname" style="border:0;background:transparent;color:#1877f2;font-weight:700;padding:4px 0;text-align:left;overflow-wrap:anywhere;">Guest</button>
@@ -5560,6 +5560,95 @@ Room codes and random matchmaking use the game server. Client-side rules alone c
   .vc-site-footer a{color:#a5b4fc;text-decoration:none}
   .vc-site-footer a:hover{color:#c4b5fd;text-decoration:underline}
   @media(max-width:520px){.vc-site-footer{justify-content:center;text-align:center}.vc-site-footer .vc-footer-links{justify-content:center}}
+
+/* Viral Cage Play games hub — presentation-only refresh. Game and room logic stays untouched. */
+#bagchal-blogger-container .vc-mode-picker {
+  padding:clamp(14px,2.2vw,22px)!important;
+  border:1px solid rgba(129,140,248,.32)!important;
+  border-radius:20px!important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(124,58,237,.17),transparent 42%),
+    radial-gradient(ellipse at 100% 100%,rgba(6,182,212,.12),transparent 40%),
+    linear-gradient(145deg,#111c32 0%,#0b1425 100%)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)!important;
+}
+#bagchal-blogger-container .vc-mode-tabs {
+  padding:5px!important;gap:6px!important;margin-bottom:18px!important;
+  border:1px solid rgba(148,163,184,.15)!important;
+  border-radius:13px!important;background:rgba(5,12,25,.72)!important;
+}
+#bagchal-blogger-container .vc-mode-tab {
+  min-height:44px!important;border-radius:10px!important;
+  color:#aebbd2!important;font-size:13px!important;font-weight:800!important;
+}
+#bagchal-blogger-container .vc-mode-tab.active {
+  color:#fff!important;border-color:rgba(167,139,250,.45)!important;
+  background:linear-gradient(110deg,rgba(124,58,237,.72),rgba(37,99,235,.58))!important;
+  box-shadow:0 5px 18px rgba(91,65,190,.25)!important;
+}
+#bagchal-blogger-container .vc-mode-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:11px!important;
+}
+#bagchal-blogger-container .vc-mode-card {
+  min-height:88px!important;display:flex!important;align-items:center!important;
+  padding:13px!important;gap:11px!important;text-align:left!important;
+  border:1px solid rgba(125,147,184,.23)!important;border-radius:15px!important;
+  background:linear-gradient(145deg,rgba(28,43,68,.96),rgba(15,26,45,.98))!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.15)!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+#bagchal-blogger-container .vc-mode-card:hover,
+#bagchal-blogger-container .vc-mode-card:focus-visible {
+  transform:translateY(-3px)!important;border-color:rgba(103,232,249,.65)!important;
+  box-shadow:0 12px 26px rgba(8,145,178,.14)!important;outline:none!important;
+}
+#bagchal-blogger-container .vc-mode-card.active {
+  border-color:rgba(167,139,250,.9)!important;
+  background:linear-gradient(135deg,rgba(91,52,164,.58),rgba(18,75,111,.52))!important;
+  box-shadow:0 0 0 1px rgba(167,139,250,.2),0 10px 25px rgba(76,29,149,.2)!important;
+}
+#bagchal-blogger-container .vc-mode-icon {
+  flex:0 0 42px!important;width:42px!important;height:42px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid rgba(103,232,249,.18)!important;border-radius:12px!important;
+  color:#d9f7ff!important;background:linear-gradient(145deg,rgba(14,165,233,.16),rgba(124,58,237,.18))!important;
+  font-size:23px!important;
+}
+#bagchal-blogger-container .vc-mode-icon svg {width:25px!important;height:25px!important}
+#bagchal-blogger-container .vc-mode-card-copy {min-width:0!important}
+#bagchal-blogger-container .vc-mode-card-copy strong {font-size:13px!important;line-height:1.25!important}
+#bagchal-blogger-container .vc-mode-card-copy small {display:block!important;margin-top:4px!important;font-size:10px!important;line-height:1.35!important}
+#bagchal-blogger-container .vc-mode-tag {
+  margin-left:auto!important;flex:0 0 auto!important;padding:5px 7px!important;
+  font-size:8px!important;letter-spacing:.04em!important;
+}
+#bagchal-blogger-container #chatPopupToggle {
+  min-height:50px!important;padding:0 19px!important;border-radius:15px!important;
+  border:1px solid rgba(196,181,253,.48)!important;
+  background:linear-gradient(115deg,#7c3aed 0%,#4f46e5 52%,#087eae 100%)!important;
+  box-shadow:0 10px 30px rgba(79,70,229,.35),0 0 22px rgba(6,182,212,.12)!important;
+  font-weight:850!important;letter-spacing:.01em!important;
+}
+#bagchal-blogger-container #chatPopupToggle .talk-mic-icon {width:18px!important;height:18px!important}
+#bagchal-blogger-container #playerChat .chat-popup-header {
+  padding:13px 14px!important;border-bottom:1px solid rgba(148,163,184,.18)!important;
+  background:linear-gradient(110deg,#202b49,#14243b)!important;
+}
+@media(max-width:720px) {
+  #bagchal-blogger-container .vc-mode-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  #bagchal-blogger-container .vc-mode-card {min-height:78px!important;padding:10px!important;gap:8px!important}
+  #bagchal-blogger-container .vc-mode-icon {width:36px!important;height:36px!important;flex-basis:36px!important;font-size:20px!important}
+  #bagchal-blogger-container .vc-mode-card-copy strong {font-size:12px!important}
+  #bagchal-blogger-container .vc-mode-tag {display:none!important}
+}
+@media(max-width:380px) {
+  #bagchal-blogger-container .vc-mode-card {min-height:72px!important;padding:8px!important}
+  #bagchal-blogger-container .vc-mode-icon {width:32px!important;height:32px!important;flex-basis:32px!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  #bagchal-blogger-container .vc-mode-card {transition:none!important}
+}
+
 </style>
 <footer class="vc-site-footer" aria-label="Site footer">
   <p class="vc-footer-copy">© 2026 Viral Cage Play. All rights reserved.</p>
