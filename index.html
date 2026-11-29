@@ -5319,7 +5319,7 @@
         document.getElementById('checkersPlayerCards').style.display = (state.mode === 'ai-checkers' || state.mode === 'ai-chess' || (isOnline && (onlineGameType === 'checkers' || onlineGameType === 'chess'))) ? 'grid' : 'none';
         updateInstructionsVisibility();
         document.querySelector('.status-board').style.gridTemplateColumns = 'repeat(3, 1fr)';
-        document.getElementById('undoBtn').style.display = (isOnline || isTicTacToeActive() || isDotsBoxesActive() || isCheckersActive() || isFourConnectActive() || isChipBombActive()) ? 'none' : '';
+        document.getElementById('undoBtn').style.display = isOnline ? 'none' : '';
         document.getElementById('onlinePreferredRole').closest('div').style.display = isOnline ? 'flex' : 'none';
         document.getElementById('playerNamesStatus').style.display = isOnline ? '' : 'none';
         const localHelp = document.getElementById('localModeHelp');
