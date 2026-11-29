@@ -1792,6 +1792,7 @@
 
     <div class="game-controls restart-below-board" style="display:flex; justify-content:center; gap:8px; margin:10px 0 12px;">
         <button id="resetBtn" class="primary-btn" type="button">Restart</button>
+        <button id="undoBtn" type="button" title="Undo the last move">Undo</button>
         <button id="flipChessBoardBtn" type="button" onclick="toggleChessBoardOrientation()" aria-pressed="false"><span aria-hidden="true">⇅</span> Flip Board</button>
     </div>
 
@@ -1960,7 +1961,7 @@
         <select id="aiLevel" aria-label="AI level" style="display:none" tabindex="-1" aria-hidden="true">
             <option value="hardest" selected>Strongest AI</option>
         </select>
-        <button id="undoBtn" style="display:none" tabindex="-1" aria-hidden="true">Undo</button>
+        
     </div>
 
 
@@ -5318,7 +5319,7 @@
         document.getElementById('checkersPlayerCards').style.display = (state.mode === 'ai-checkers' || state.mode === 'ai-chess' || (isOnline && (onlineGameType === 'checkers' || onlineGameType === 'chess'))) ? 'grid' : 'none';
         updateInstructionsVisibility();
         document.querySelector('.status-board').style.gridTemplateColumns = 'repeat(3, 1fr)';
-        document.getElementById('undoBtn').style.display = (isTicTacToeActive() || isDotsBoxesActive() || isCheckersActive() || isFourConnectActive() || isChipBombActive()) ? 'none' : '';
+        document.getElementById('undoBtn').style.display = (isOnline || isTicTacToeActive() || isDotsBoxesActive() || isCheckersActive() || isFourConnectActive() || isChipBombActive()) ? 'none' : '';
         document.getElementById('onlinePreferredRole').closest('div').style.display = isOnline ? 'flex' : 'none';
         document.getElementById('playerNamesStatus').style.display = isOnline ? '' : 'none';
         const localHelp = document.getElementById('localModeHelp');
