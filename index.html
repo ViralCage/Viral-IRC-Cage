@@ -5186,8 +5186,95 @@
         }).catch(err => { console.error(err); setOnlineStatus('Could not decline restart request.'); });
     });
 
+    // Offline mini-game Undo layer. This records/restores UI game state without changing any game or AI rules.
+    let miniGameUndoHistory = [];
+    function captureMiniGameUndoState(mode) {
+        if (mode === 'ai-tictactoe') return { mode, game: { board: tttBoard.slice(), turn: tttTurn, winner: tttWinner, lastMove: tttLastMove ? {...tttLastMove} : null } };
+        if (mode === 'ai-dotsboxes') return { mode, game: JSON.parse(JSON.stringify(dotsBoxesState)) };
+        if (mode === 'ai-checkers') return { mode, game: JSON.parse(JSON.stringify(checkersState)), selected: checkersSelected };
+        if (mode === 'ai-fourconnect') return { mode, game: JSON.parse(JSON.stringify(fourConnectState)) };
+        return null;
+    }
+    function miniGameUndoSignature(snapshot) {
+        return snapshot ? JSON.stringify(snapshot.game) : '';
+    }
+    function restoreMiniGameUndoState(snapshot) {
+        if (!snapshot) return false;
+        if (snapshot.mode === 'ai-tictactoe') {
+            tttBoard = snapshot.game.board.slice(); tttTurn = snapshot.game.turn; tttWinner = snapshot.game.winner;
+            tttLastMove = snapshot.game.lastMove ? {...snapshot.game.lastMove} : null;
+        } else if (snapshot.mode === 'ai-dotsboxes') {
+            dotsBoxesState = JSON.parse(JSON.stringify(snapshot.game));
+        } else if (snapshot.mode === 'ai-checkers') {
+            checkersState = JSON.parse(JSON.stringify(snapshot.game)); checkersSelected = snapshot.selected;
+        } else if (snapshot.mode === 'ai-fourconnect') {
+            fourConnectState = JSON.parse(JSON.stringify(snapshot.game));
+        } else return false;
+        document.getElementById('messageOverlay').classList.remove('active');
+        updateStatusUI(); drawBoard();
+        return true;
+    }
+    function wrapOfflineMiniGameMove(functionName, allowedMode) {
+        const original = window[functionName];
+        if (typeof original !== 'function' || original.__vcUndoWrapped) return;
+        const wrapped = function (...args) {
+            const shouldTrack = state.mode === allowedMode;
+            const before = shouldTrack ? captureMiniGameUndoState(allowedMode) : null;
+            const result = original.apply(this, args);
+            if (before) {
+                const after = captureMiniGameUndoState(allowedMode);
+                if (miniGameUndoSignature(before) !== miniGameUndoSignature(after)) {
+                    miniGameUndoHistory.push(before);
+                    if (miniGameUndoHistory.length > 200) miniGameUndoHistory.shift();
+                }
+            }
+            return result;
+        };
+        wrapped.__vcUndoWrapped = true;
+        window[functionName] = wrapped;
+    }
+    // Function declarations in this classic script are also exposed on window.
+    wrapOfflineMiniGameMove('handleNodeClick', 'ai-tictactoe');
+    wrapOfflineMiniGameMove('playDotsBoxesEdge', 'ai-dotsboxes');
+    wrapOfflineMiniGameMove('playCheckersSquare', 'ai-checkers');
+    wrapOfflineMiniGameMove('playFourConnectColumn', 'ai-fourconnect');
+
+    // A fresh game starts with an empty Undo stack; gameplay initialization itself is untouched.
+    const vcOriginalInitGameForUndo = initGame;
+    initGame = function (...args) {
+        miniGameUndoHistory = [];
+        return vcOriginalInitGameForUndo.apply(this, args);
+    };
+
     document.getElementById('undoBtn').addEventListener('click', () => {
         if (state.mode === 'online') {
+            setOnlineStatus('Undo is disabled in online multiplayer to keep both players synchronized.');
+            return;
+        }
+        if (['ai-tictactoe','ai-dotsboxes','ai-checkers','ai-fourconnect'].includes(state.mode)) {
+            // Wait until the AI has finished its response before allowing a full-turn undo.
+            const humanTurn = state.mode === 'ai-tictactoe' ? (tttTurn === 'X' || !!tttWinner)
+                : state.mode === 'ai-dotsboxes' ? (dotsBoxesState.turn === 'X' || !!dotsBoxesState.winner)
+                : state.mode === 'ai-checkers' ? (checkersState.turn === 'X' || !!checkersState.winner)
+                : (fourConnectState.turn === 'X' || !!fourConnectState.winner);
+            if (!humanTurn || !miniGameUndoHistory.length) return;
+            restoreMiniGameUndoState(miniGameUndoHistory.pop());
+            return;
+        }
+        if (state.history.length === 0) return;
+        const prev = JSON.parse(state.history.pop());
+        state.board = prev.board;
+        state.goatsToPlace = prev.goatsToPlace;
+        state.goatsCaptured = prev.goatsCaptured;
+        state.turn = prev.turn;
+        state.selectedPosition = prev.selectedPosition;
+        state.winner = prev.winner;
+
+        document.getElementById('messageOverlay').classList.remove('active');
+        updateStatusUI();
+        drawBoard();
+    });
+
             setOnlineStatus('Undo is disabled in online multiplayer to keep both players synchronized.');
             return;
         }
